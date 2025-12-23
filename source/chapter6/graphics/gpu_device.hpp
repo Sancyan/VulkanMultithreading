@@ -226,6 +226,7 @@ struct GpuDevice : public Service {
     BufferHandle                    fullscreen_vertex_buffer;
     RenderPassHandle                swapchain_render_pass{ k_invalid_index };
     SamplerHandle                   default_sampler;
+    VkSampleCountFlags              requested_msaa_samples = VK_SAMPLE_COUNT_1_BIT;
     // Dummy resources
     TextureHandle                   dummy_texture;
     BufferHandle                    dummy_constant_buffer;
@@ -375,6 +376,8 @@ struct GpuDevice : public Service {
 
     Framebuffer*                    access_framebuffer( FramebufferHandle framebuffer );
     const Framebuffer*              access_framebuffer( FramebufferHandle framebuffer ) const;
+
+    VkSampleCountFlagBits           getMaxUsableSampleCount(VkSampleCountFlags count);
 
 }; // struct GpuDevice
 

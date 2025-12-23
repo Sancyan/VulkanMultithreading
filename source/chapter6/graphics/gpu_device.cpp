@@ -290,6 +290,10 @@ void GpuDevice::init( const GpuDeviceCreation& creation ) {
                 // NOTE(marco): prefer discrete GPU over integrated one, stop at first discrete GPU that has
                 // present capabilities
                 discrete_gpu = physical_device;
+
+                VkSampleCountFlags counts = vulkan_physical_properties.limits.framebufferColorSampleCounts 
+                    & vulkan_physical_properties.limits.framebufferDepthSampleCounts;
+                requested_msaa_samples = counts;
                 break;
             }
 
@@ -1664,8 +1668,8 @@ PipelineHandle GpuDevice::create_pipeline( const PipelineCreation& creation, con
         //// Multisample
         VkPipelineMultisampleStateCreateInfo multisampling = {};
         multisampling.sType = VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO;
-        multisampling.sampleShadingEnable = VK_FALSE;
-        multisampling.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
+        multisampling.sampleShadingEnable = VK_TRUE;
+        multisampling.rasterizationSamples = getMaxUsableSampleCount(requested_msaa_samples);
         multisampling.minSampleShading = 1.0f; // Optional
         multisampling.pSampleMask = nullptr; // Optional
         multisampling.alphaToCoverageEnable = VK_FALSE; // Optional
@@ -3748,6 +3752,18 @@ void GpuDevice::query_sampler( SamplerHandle sampler, SamplerDescription& out_de
 
         out_description.name = sampler_data->name;
     }
+}
+
+VkSampleCountFlagBits GpuDevice::getMaxUsableSampleCount(VkSampleCountFlags counts) 
+{
+    if (counts & VK_SAMPLE_COUNT_64_BIT) { return VK_SAMPLE_COUNT_64_BIT; }
+    if (counts & VK_SAMPLE_COUNT_32_BIT) { return VK_SAMPLE_COUNT_32_BIT; }
+    if (counts & VK_SAMPLE_COUNT_16_BIT) { return VK_SAMPLE_COUNT_16_BIT; }
+    if (counts & VK_SAMPLE_COUNT_8_BIT) { return VK_SAMPLE_COUNT_8_BIT; }
+    if (counts & VK_SAMPLE_COUNT_4_BIT) { return VK_SAMPLE_COUNT_4_BIT; }
+    if (counts & VK_SAMPLE_COUNT_2_BIT) { return VK_SAMPLE_COUNT_2_BIT; }
+
+    return VK_SAMPLE_COUNT_1_BIT;
 }
 
 void GpuDevice::query_descriptor_set_layout( DescriptorSetLayoutHandle descriptor_set_layout, DescriptorSetLayoutDescription& out_description ) {
