@@ -3467,6 +3467,7 @@ void MotionVectorPass::render( u32 current_frame_index, CommandBuffer* gpu_comma
 void MotionVectorPass::on_resize( GpuDevice& gpu, FrameGraph* frame_graph, u32 new_width, u32 new_height ) {
     if ( !enabled )
         return;
+    //TODO: Fix on Resize via window corner resize
 }
 
 void MotionVectorPass::prepare_draws( RenderScene& scene, FrameGraph* frame_graph, Allocator* resident_allocator, StackAllocator* scratch_allocator ) {

@@ -63,9 +63,10 @@ target_compile_definitions(RaptorFoundation PRIVATE
     TRACY_NO_SYSTEM_TRACING
 )
 
-target_include_directories(RaptorFoundation PRIVATE
+target_include_directories(RaptorFoundation PUBLIC
     source
     source/raptor
+    source/external/imgui
 )
 
 add_library(RaptorApp STATIC
@@ -127,6 +128,10 @@ add_library(RaptorExternal STATIC
     source/external/imgui/stb_image.h
     source/external/imgui/TextEditor.cpp
     source/external/imgui/TextEditor.h
+
+    source/external/imgui/ImGuiFileDialog.cpp
+    source/external/imgui/ImGuiFileDialog.h
+    source/external/imgui/ImGuiFileDialogConfig.h
 
     source/external/tracy/tracy/Tracy.hpp
     source/external/tracy/tracy/TracyVulkan.hpp

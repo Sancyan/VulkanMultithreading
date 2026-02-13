@@ -36,6 +36,7 @@
 #include "external/imgui/imgui.h"
 #include "external/stb_image.h"
 #include "external/tracy/tracy/Tracy.hpp"
+#include "external/imgui/ImGuiFileDialog.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -1481,6 +1482,64 @@ int main( int argc, char** argv ) {
                 }
             }
             ImGui::End();
+
+            if (ImGui::Begin("Gltf Mesh Import")) {
+
+                if (ImGui::Button("Import Gltf")) {
+                    IGFD::FileDialogConfig config;
+                    config.path = ".";
+                    ImGuiFileDialog::Instance()->OpenDialog("ChooseFileDlgKey", "Choose File", ".cpp,.h,.hpp", config);
+
+                    if (ImGuiFileDialog::Instance()->Display("ChooseFileDlgKey")) {
+                        if (ImGuiFileDialog::Instance()->IsOk()) {
+                            std::string filePathName = ImGuiFileDialog::Instance()->GetFilePathName();
+                            std::string filePath = ImGuiFileDialog::Instance()->GetCurrentPath();
+                        }
+                    }
+
+                    ImGuiFileDialog::Instance()->Close();
+                }
+
+                ////populate Dropdown list
+
+                //std::vector<char[512]> gltf_files;
+
+                //for (size_t i = 0; i < gltf_files.size(); i++) {
+
+                //}
+                //ImGuiIO& io = ImGui::GetIO();
+                //ImFont* font_current = ImGui::GetFont();
+                //if (ImGui::BeginCombo("Test", font_current->GetDebugName()))
+                //{
+                //    for (int n = 0; n < io.Fonts->Fonts.Size; n++)
+                //    {
+                //        ImFont* font = io.Fonts->Fonts[n];
+                //        ImGui::PushID((void*)font);
+                //        if (ImGui::Selectable(font->GetDebugName(), font == font_current))
+                //            io.FontDefault = font;
+                //        ImGui::PopID();
+                //    }
+                //    ImGui::EndCombo();
+                //}
+
+                //TODO: Implement dropdown list
+                //cstring scene_path = argv[0];
+                //sizet scene_path_len = strlen(argv[arg_i]);
+
+                //char file_base_path[512]{ };
+                //memcpy(file_base_path, scene_path, scene_path_len);
+                //file_directory_from_path(file_base_path);
+
+                //directory_change(file_base_path);
+
+                //char file_name[512]{ };
+                //memcpy(file_name, scene_path, scene_path_len);
+                //file_name_from_path(file_name);
+
+                //char* file_extension = file_extension_from_path(file_name);
+                //scene->add_mesh(file_name, file_base_path, &scratch_allocator, &async_loader); 
+            }
+            ImGui::End();
         }
         {
             ZoneScopedN( "AnimationsUpdate" );
@@ -1495,6 +1554,7 @@ int main( int argc, char** argv ) {
             scene->update_joints();
         }
 
+        //Gpu Buffers Update
         {
             ZoneScopedN( "Gpu Buffers Update" );
 
