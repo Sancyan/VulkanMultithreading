@@ -2522,7 +2522,7 @@ void IGFD::FileManager::SelectOrDeselectFileName(const FileDialogInternal& vFile
         return;
     }
 
-    if (ImGui::IsKeyDown(ImGuiMod_Ctrl)) {
+    if (ImGui::IsKeyDown(ImGuiKeyModFlags_Ctrl)) {
         if (dLGcountSelectionMax == 0) {                                                       // infinite selection
             if (m_SelectedFileNames.find(vInfos->fileNameExt) == m_SelectedFileNames.end()) {  // not found +> add
                 m_AddFileNameInSelection(vInfos->fileNameExt, true);
@@ -2538,7 +2538,7 @@ void IGFD::FileManager::SelectOrDeselectFileName(const FileDialogInternal& vFile
                 }
             }
         }
-    } else if (ImGui::IsKeyDown(ImGuiMod_Ctrl)) {
+    } else if (ImGui::IsKeyDown(ImGuiKeyModFlags_Shift)) {
         if (dLGcountSelectionMax != 1) {
             m_SelectedFileNames.clear();
             // we will iterate filelist and get the last selection after the start selection
@@ -2853,7 +2853,7 @@ void IGFD::FileDialogInternal::EndFrame() {
         }
     }
 
-    if (ImGui::IsKeyDown(ImGuiMod_Ctrl)) {
+    if (ImGui::IsKeyDown(ImGuiKeyModFlags_Ctrl)) {
         if (ImGui::IsKeyDown(SelectAllFilesKey)) {
             fileManager.SelectAllFileNames();
         }
@@ -4247,7 +4247,7 @@ void IGFD::FileDialog::m_SelectableItem(int vRowIdx, std::shared_ptr<FileInfos> 
 void IGFD::FileDialog::m_DisplayFileInfosTooltip(const int32_t& vRowIdx, const int32_t& vColumnIdx, std::shared_ptr<FileInfos> vFileInfos) {
     // IsItemHovered is not sufficient since file size have two calls to Text
     if ((ImGui::TableGetHoveredColumn() == vColumnIdx) &&  // column hovered
-        (ImGui::TableGetHoveredRow() == (vRowIdx + 1)) &&  // row hovered
+        (1 == (vRowIdx + 1)) &&  // row hovered
         (vFileInfos != nullptr) &&                         // fileinfo not null
         (vFileInfos->tooltipColumn == vColumnIdx) &&       // good tooltip column
         (!vFileInfos->tooltipMessage.empty())) {           // tooltip not empty
