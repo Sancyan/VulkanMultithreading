@@ -554,6 +554,8 @@ glTF::glTF gltf_load_file( cstring file_path ) {
         return result;
     }
 
+    rprint("Valid: file %s exists.\n", file_path);
+
     Allocator* heap_allocator = &MemoryService::instance()->system_allocator;
 
     FileReadResult read_result = file_read_text( file_path, heap_allocator );

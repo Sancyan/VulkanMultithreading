@@ -31,3 +31,6 @@
 # VS code
 .vscode
 *.code-workspace
+/binaries/VulkanAppCapture.2-5-26.rdc
+/binaries/VulkanAppCaptureFrame#2.2-5-26.rdc
+/binaries/VulkanAppCaptureFrameNormal.2-5-26.rdc

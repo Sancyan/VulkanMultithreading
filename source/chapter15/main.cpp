@@ -1487,15 +1487,25 @@ int main( int argc, char** argv ) {
 
                 if (ImGui::Button("Open File Dialog")) {
                     IGFD::FileDialogConfig config;
-                    config.path = ".";
-                    ImGuiFileDialog::Instance()->OpenDialog("ChooseFileDlgKey", "Choose File", ".cpp,.h,.hpp", config);
+                    config.path = "../deps/";
+                    ImGuiFileDialog::Instance()->OpenDialog("ChooseFileDlgKey", "Choose File", ".gltf,.glb", config);
                 }
                 // display
                 if (ImGuiFileDialog::Instance()->Display("ChooseFileDlgKey")) {
                     if (ImGuiFileDialog::Instance()->IsOk()) { // action if OK
                         std::string filePathName = ImGuiFileDialog::Instance()->GetFilePathName();
                         std::string filePath = ImGuiFileDialog::Instance()->GetCurrentPath();
+                        std::string fileName = ImGuiFileDialog::Instance()->GetCurrentFileName();
                         // action
+                        //Open gltf and add to scene
+
+                        if (directory_exists(filePathName.c_str())) {
+                            scene->add_mesh(fileName.c_str(), filePath.c_str(), &scratch_allocator, &async_loader);
+                        }
+                        else {
+                          
+                        }
+                        
                     }
 
                     // close
