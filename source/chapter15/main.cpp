@@ -1494,17 +1494,17 @@ int main( int argc, char** argv ) {
                 if (ImGuiFileDialog::Instance()->Display("ChooseFileDlgKey")) {
                     if (ImGuiFileDialog::Instance()->IsOk()) { // action if OK
                         std::string filePathName = ImGuiFileDialog::Instance()->GetFilePathName();
-                        std::string filePath = ImGuiFileDialog::Instance()->GetCurrentPath();
+                        std::string directory = ImGuiFileDialog::Instance()->GetCurrentPath();
                         std::string fileName = ImGuiFileDialog::Instance()->GetCurrentFileName();
                         // action
                         //Open gltf and add to scene
 
-                        if (directory_exists(filePathName.c_str())) {
-                            scene->add_mesh(fileName.c_str(), filePath.c_str(), &scratch_allocator, &async_loader);
-                        }
-                        else {
-                          
-                        }
+                        directory_change(directory.c_str());
+
+                   
+                        scene->add_mesh(filePathName.c_str(), directory.c_str(), &scratch_allocator, &async_loader);
+                    
+                        directory_change(cwd.path);
                         
                     }
 
@@ -1514,7 +1514,8 @@ int main( int argc, char** argv ) {
 
                 ////populate Dropdown list
                 //char* file_extension = file_extension_from_path(file_name);
-                //scene->add_mesh(file_name, file_base_path, &scratch_allocator, &async_loader); 
+                //scene->add_mesh(file_name, file_base_path, &scratch_allocator, &async_loader);
+                //"../deps/src/glTF-Sample-Models/2.0/Sponza/glTF/Sponza.gltf"
             }
             ImGui::End();
         }
