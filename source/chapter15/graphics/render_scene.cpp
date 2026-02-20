@@ -3468,6 +3468,21 @@ void MotionVectorPass::on_resize( GpuDevice& gpu, FrameGraph* frame_graph, u32 n
     if ( !enabled )
         return;
     //TODO: Fix on Resize via window corner resize
+
+    //    // Destroy old resources
+    //gpu.destroy_texture(depth_pyramid);
+    //// Use old depth pyramid levels value
+    //for (u32 i = 0; i < depth_pyramid_levels; ++i) {
+    //    gpu.destroy_descriptor_set(depth_hierarchy_descriptor_set[i]);
+    //    gpu.destroy_texture(depth_pyramid_views[i]);
+    //}
+
+    //FrameGraphResource* depth_resource = (FrameGraphResource*)frame_graph->get_resource("depth");
+    //TextureHandle depth_handle = depth_resource->resource_info.texture.handle;
+    //Texture* depth_texture = gpu.access_texture(depth_handle);
+
+    //create_depth_pyramid_resource(depth_texture);
+
 }
 
 void MotionVectorPass::prepare_draws( RenderScene& scene, FrameGraph* frame_graph, Allocator* resident_allocator, StackAllocator* scratch_allocator ) {

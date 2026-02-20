@@ -1500,6 +1500,7 @@ int main( int argc, char** argv ) {
                         //Open gltf and add to scene
 
                         directory_change(directory.c_str());
+                        directory.append("\\");
 
                    
                         scene->add_mesh(filePathName.c_str(), directory.c_str(), &scratch_allocator, &async_loader);
