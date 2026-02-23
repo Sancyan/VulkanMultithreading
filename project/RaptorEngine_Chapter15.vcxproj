@@ -22,13 +22,13 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -152,6 +152,8 @@
     <ClInclude Include="..\source\chapter15\shaders\platform.h" />
     <ClInclude Include="..\source\external\imgui\imconfig.h" />
     <ClInclude Include="..\source\external\imgui\imgui.h" />
+    <ClInclude Include="..\source\external\imgui\ImGuiFileDialog.h" />
+    <ClInclude Include="..\source\external\imgui\ImGuiFileDialogConfig.h" />
     <ClInclude Include="..\source\external\imgui\imgui_impl_sdl.h" />
     <ClInclude Include="..\source\external\imgui\imgui_internal.h" />
     <ClInclude Include="..\source\external\imgui\imgui_memory_editor.h" />
@@ -212,6 +214,7 @@
     <ClCompile Include="..\source\chapter15\main.cpp" />
     <ClCompile Include="..\source\external\enkiTS\TaskScheduler.cpp" />
     <ClCompile Include="..\source\external\imgui\imgui.cpp" />
+    <ClCompile Include="..\source\external\imgui\ImGuiFileDialog.cpp" />
     <ClCompile Include="..\source\external\imgui\imgui_demo.cpp" />
     <ClCompile Include="..\source\external\imgui\imgui_draw.cpp" />
     <ClCompile Include="..\source\external\imgui\imgui_impl_sdl.cpp" />

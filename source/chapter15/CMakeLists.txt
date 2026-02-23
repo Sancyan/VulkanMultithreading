@@ -113,3 +113,45 @@ if (WIN32)
         )
     endforeach()
 endif()
+
+# 1. Locate glslangValidator from the Vulkan SDK
+if (WIN32)
+    file(TO_NATIVE_PATH "$ENV{VULKAN_SDK}/bin/glslangValidator.exe" SHADER_COMPILER)
+else()
+    file(TO_NATIVE_PATH "$ENV{VULKAN_SDK}/bin/glslangValidator" SHADER_COMPILER)
+endif()
+
+# 2. Configure flags (Debug labels enabled by default here for your RenderDoc needs)
+# -V: Vulkan semantics
+# -e main: Entry point name
+# -gVS: Generate non-semantic debug info (GLSL source embedding)
+set(SHADER_FLAGS -V -e main -gVS)
+
+# 3. Collect all shader source files
+file(GLOB GLSL_SHADERS 
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/*.vert" 
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/*.frag"
+)
+
+set(SPV_OUTPUTS "")
+
+# 4. Create compilation rules for each shader
+foreach(GLSL_SHADER ${GLSL_SHADERS})
+    get_filename_component(SHADER_NAME ${GLSL_SHADER} NAME)
+    set(SPV_FILE "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${SHADER_NAME}.spv")
+
+    add_custom_command(
+        OUTPUT ${SPV_FILE}
+        COMMAND ${SHADER_COMPILER} ${SHADER_FLAGS} "${GLSL_SHADER}" -o "${SPV_FILE}"
+        DEPENDS ${GLSL_SHADER}
+        COMMENT "Compiling ${SHADER_NAME} with RenderDoc debug info"
+        VERBATIM
+    )
+    list(APPEND SPV_OUTPUTS ${SPV_FILE})
+endforeach()
+
+# 5. Create a custom target for the shaders
+add_custom_target(Chapter15_Shaders ALL DEPENDS ${SPV_OUTPUTS})
+
+# 6. Make Chapter15 executable wait for shaders to be finished
+add_dependencies(Chapter15 Chapter15_Shaders)

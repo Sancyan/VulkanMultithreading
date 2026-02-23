@@ -209,6 +209,12 @@
     <ClInclude Include="..\source\raptor\foundation\windows_declarations.h">
       <Filter>RaptorEngine\Foundation</Filter>
     </ClInclude>
+    <ClInclude Include="..\source\external\imgui\ImGuiFileDialog.h">
+      <Filter>ImGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\external\imgui\ImGuiFileDialogConfig.h">
+      <Filter>ImGUI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\source\raptor\foundation\assert.cpp">
@@ -400,6 +406,9 @@
     </ClCompile>
     <ClCompile Include="..\source\external\meshoptimizer\vfetchoptimizer.cpp">
       <Filter>RaptorEngine\External\meshoptimizer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\external\imgui\ImGuiFileDialog.cpp">
+      <Filter>ImGUI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
