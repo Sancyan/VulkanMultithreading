@@ -106,7 +106,9 @@ if (WIN32)
 
     foreach(DLL ${DLLS_TO_COPY})
         add_custom_command(TARGET Chapter15 POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy ${DLL} "$(OutDir)"
+            # Use the generator expression $<TARGET_FILE_DIR:Chapter15> instead of $(OutDir)
+            COMMAND ${CMAKE_COMMAND} -E copy "${DLL}" "$<TARGET_FILE_DIR:Chapter15>"
+            COMMENT "Copying runtime DLL: ${DLL}"
             VERBATIM
         )
     endforeach()

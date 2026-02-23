@@ -142,7 +142,7 @@ CommandBuffer* CommandBufferRing::get_command_buffer_instant( u32 frame, bool be
 // https://www.khronos.org/registry/vulkan/specs/1.2-extensions/man/html/VK_EXT_debug_utils.html
 #define VULKAN_DEBUG_REPORT
 
-//#define VULKAN_SYNCHRONIZATION_VALIDATION
+#define VULKAN_SYNCHRONIZATION_VALIDATION
 
 static const char* s_requested_extensions[] = {
     VK_KHR_SURFACE_EXTENSION_NAME,

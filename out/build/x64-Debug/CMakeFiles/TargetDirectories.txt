@@ -1,0 +1,8 @@
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/CMakeFiles/RaptorFoundation.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/CMakeFiles/RaptorApp.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/CMakeFiles/RaptorExternal.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/source/chapter15/CMakeFiles/Chapter15.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/source/chapter15/CMakeFiles/edit_cache.dir
+D:/VulkanDirectory/GraphicsProgramming/out/build/x64-Debug/source/chapter15/CMakeFiles/rebuild_cache.dir
